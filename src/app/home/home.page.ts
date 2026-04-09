@@ -12,6 +12,18 @@ import { Router } from '@angular/router';
 })
 export class HomePage {
 
-  
+  veiculo: any = {
+    id: 0,
+    modelo: null,
+    marca: null,
+    cor: null
+  }
 
+  veiculos: any = [];
+
+  adicionar() {
+    console.log(this.veiculo);
+    this.veiculos.push(this.veiculo);
+    this.veiculo.id++;
+  }
 }

@@ -1,5 +1,37 @@
 <ion-content [fullscreen]="true">
 
-    
-    
+    <ion-row class="ion-justify-content-center">
+        
+            <ion-col size="4">
+                <ion-card>
+                    <ion-card-header>
+                        <ion-card-title>Cadastro de Veiculos</ion-card-title>   
+                    </ion-card-header>
+                    <ion-card-content>
+                        <!-- {{this.veiculo.modelo}}
+                        {{this.veiculo.marca}}
+                        {{this.veiculo.cor}} -->
+                        <ion-input [(ngModel)]="this.veiculo.modelo" label="Modelo" labelPlacement="stacked" ></ion-input>
+                        <ion-input [(ngModel)]="this.veiculo.marca" label="Marca" labelPlacement="stacked" ></ion-input>
+                        <ion-input [(ngModel)]="this.veiculo.cor" label="Cor" labelPlacement="stacked" ></ion-input>
+                        <ion-button color="primary" fill="outline" (click)="adicionar()">Adicionar</ion-button>
+                    </ion-card-content>    
+                </ion-card>
+                
+            </ion-col>
+        <ion-col size="4">
+            <ion-card>
+                <ion-card-header>
+                    <ion-card-title>Lista de Veiculos</ion-card-title>
+                </ion-card-header>
+                <ion-card-content>
+                    <ion-list>
+                        <ion-item *ngFor="let v of veiculos">
+                            {{v.modelo}} - {{v.marca}} - {{v.cor}}
+                        </ion-item>
+                    </ion-list>
+            </ion-card>
+        </ion-col>
+    </ion-row>
+
 </ion-content>
